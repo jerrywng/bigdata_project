@@ -6,6 +6,9 @@ WITH coverage AS (
         INTERVAL '1 hour'
     ) AS expected(slot)
     ANTI JOIN bronze b ON expected.slot = b.dteday + b.hr * INTERVAL '1 hour'
+),
+schedule AS (
+    SELECT dteday, bool_or(workingday = 1) AS is_workday FROM bronze GROUP BY dteday
 )
 SELECT
     count(*) AS raw_rows,
@@ -24,6 +27,10 @@ SELECT
     ) AS invalid_analytical_rows,
     (SELECT count(*) FROM coverage) AS missing_calendar_slots,
     (SELECT min(slot)::VARCHAR FROM coverage) AS first_missing_calendar_slot,
+    (SELECT count(*) FROM coverage JOIN schedule ON slot::DATE = dteday
+        WHERE is_workday AND hour(slot) BETWEEN 7 AND 18) AS missing_workday_study_slots,
+    (SELECT min(slot)::VARCHAR FROM coverage JOIN schedule ON slot::DATE = dteday
+        WHERE is_workday AND hour(slot) BETWEEN 7 AND 18) AS first_missing_workday_study_slot,
     count(*) FILTER (WHERE hum = 0) AS zero_humidity_rows,
     min((dteday + hr * INTERVAL '1 hour')::VARCHAR) FILTER (WHERE hum = 0) AS first_zero_humidity,
     count(*) FILTER (WHERE weathersit = 1) AS clear_rows,
