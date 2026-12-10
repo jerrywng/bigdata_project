@@ -1,6 +1,6 @@
 # Independent check of the adjusted commute-hour change
 
-**Author** · DEDUIT, Luana (Gr11) · **Computed** · 9 December 2026 · **Script** · [`luana_check.py`](luana_check.py)
+**Author** · DEDUIT, Luana (Gr11) · **Computed** · 9 December 2026 · **Script** · [`luana_check.py`](../src/luana_check.py)
 
 ## Source
 
@@ -39,7 +39,7 @@ One group can differ from the overall result because it has its own baseline and
 Download the UCI archive linked above, extract `hour.csv`, then run from the repository root:
 
 ```bash
-python evidence/luana_check.py path/to/hour.csv
+python src/luana_check.py path/to/hour.csv
 ```
 
 The script prints the SHA-256 check, the figures above and the worked example. It exits with code 0 only when the adjusted change rounds to −42.67 %.

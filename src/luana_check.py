@@ -4,7 +4,7 @@ Uses only the Python standard library (csv, fractions) on the original UCI hour.
 It does not import or reuse src/verify.py or the SQL pipeline.
 
 Usage:
-    python evidence/luana_check.py path/to/hour.csv
+    python src/luana_check.py path/to/hour.csv
 """
 import csv
 import hashlib
