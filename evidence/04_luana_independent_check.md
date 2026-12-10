@@ -36,6 +36,8 @@ One group can differ from the overall result because it has its own baseline and
 
 ## Reproduce
 
+Download the UCI archive linked above, extract `hour.csv`, then run from the repository root:
+
 ```bash
 python evidence/luana_check.py path/to/hour.csv
 ```
